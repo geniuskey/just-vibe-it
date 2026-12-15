@@ -32,8 +32,8 @@
       refl.uniforms.uRefl.value = 1; mirror.scale.y = -1;
       const grp = new T.Group(); grp.add(card, mirror); sc.add(grp);
 
-      const kick = ctx.text("한 시간 뒤", { size: 24, weight: 600, color: V.C.ai, align: "left", valign: "middle", tracking: 0.04 });
-      const head = ctx.text("예제: 이 화면이 만들어지기까지", { size: 60, weight: 600, tracking: -0.035, color: "#ffffff", align: "left", valign: "middle" });
+      const kick = ctx.text("한 시간 뒤", { size: 24, weight: 600, color: V.C.ai, align: "center", valign: "middle", tracking: 0.04 });
+      const head = ctx.text("예제: 이 화면이 만들어지기까지", { size: 60, weight: 600, tracking: -0.035, color: "#ffffff", align: "center", valign: "middle" });
       const RULES = [
         ["말만 했습니다", "코드는 한 줄도 직접 쓰지 않았습니다"],
         ["전부 실제 기록", "대화 · 도구 호출 · 화면 모두 그날 밤 그대로"],
@@ -60,9 +60,9 @@
           bg.draw(hdr, s, { k: 1, hue: 0.5, grid: 0.8 * prog(a0, 0, 2), floor: 820 });
           const side = prog(a1, 0, 1.2, ease.inOut3);
           const enter = prog(a0, 0, 1.8, ease.out3);
-          pose = { x: lerp(0, 1.9, side), y: lerp(0.35, 0.55, side) - (1 - enter) * 1.2, ry: lerp(0.0, -0.32, side) + Math.sin(s.time * 0.35) * 0.05 + (1 - enter) * 0.6, s: lerp(1.25, 0.95, side) };
-          kick.at(120, 150).show(prog(a0, 0.3, 0.8) * (1 - side), { style: "fade" });
-          head.at(120, 212).show(prog(a0, 0.4, 1.0, ease.linear) * (1 - side), { style: "rise", stagger: 0.3 });
+          pose = { x: lerp(0, 1.9, side), y: lerp(-0.05, 0.55, side) - (1 - enter) * 1.2, ry: lerp(0.0, -0.32, side) + Math.sin(s.time * 0.35) * 0.05 + (1 - enter) * 0.6, s: lerp(1.05, 0.95, side) };
+          kick.at(960, 82).show(prog(a0, 0.3, 0.8) * (1 - side), { style: "fade" });
+          head.at(960, 140).show(prog(a0, 0.4, 1.0, ease.linear) * (1 - side), { style: "rise", stagger: 0.3 });
           RULES.forEach((_, i) => {
             const p = prog(a1, 0.6 + i * 0.55, 0.9, ease.out3), y = 300 + i * 170;
             ring[i].circle(150, y, 30 * ease.outBack(p)).alpha(p);

@@ -65,7 +65,7 @@
             const m = prog(a1, 0, 1.0, ease.inOut3);
             wf.position.set(lerp(-3.0, -5.0, m), lerp(-0.5, -0.2, m), 0); wf.scale.setScalar(lerp(3.0, 1.85, m));
             wf.rotation.set(lerp(-0.55, -0.35, m), lerp(0.35, 0.5, m), s.time * 0.03);
-            wf.u.uA.value = wk; wf.u.uSweep.value = lerp(0, 1.05, prog(a0, 0.4, 1.8, ease.linear)); wf.u.uDieScale.value = 0.31;
+            wf.u.uA.value = wk; wf.u.uSweep.value = lerp(0, 1.05, prog(a0, 0.4, 1.8, ease.linear)); wf.u.uDieScale.value = 0.32; wf.u.uCenter.value = 14; // 검산 웨이퍼(8×8)는 칸 14가 중심
             cam.position.set(0, 0, 16); cam.lookAt(0, 0, 0);
             wf.sync(s, cam); ctx.draw(sc, cam, hdr);
           }

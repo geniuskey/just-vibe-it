@@ -344,7 +344,7 @@ void main(){
   const WVERT = `precision highp float; in vec3 position; in vec2 uv; uniform mat4 projectionMatrix, modelViewMatrix, modelMatrix; uniform vec3 cameraPosition;
     out vec2 vUv; out vec3 vW, vN; void main(){ vUv=uv; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vN=normalize(mat3(modelMatrix)*vec3(0.,0.,1.)); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
   const WFRAG = `precision highp float; in vec2 vUv; in vec3 vW, vN; out vec4 o;
-    uniform sampler2D tD; uniform float uK, uCount, uA, uPal, uFail, uPass, uSweep, uTime, uFocus, uSpec, uDieScale, uGrid, uLineK;
+    uniform sampler2D tD; uniform float uK, uCount, uA, uPal, uFail, uPass, uSweep, uTime, uFocus, uSpec, uDieScale, uGrid, uLineK, uCenter;
     uniform vec3 uCam; uniform vec4 uLines[4];
     vec3 binC(float b){
       if(b<1.5) return vec3(.498,.816,.541); if(b<2.5) return vec3(.059,.29,.588); if(b<3.5) return vec3(.925,.275,.278); if(b<4.5) return vec3(.949,.651,0.);
@@ -365,7 +365,7 @@ void main(){
       vec3 irid=.5+.5*cos(6.2831*(th*vec3(1.,1.17,1.33)*1.6+vec3(0.,.33,.67)+(1.-facing)*.7));
       vec3 si=mix(vec3(.045,.05,.07), irid*.24, .3);
       // 다이
-      vec2 dc=q*15.*uDieScale+14.5; vec2 cell=floor(dc), f=fract(dc);
+      vec2 dc=q*15.*uDieScale+uCenter; vec2 cell=floor(dc), f=fract(dc);
       vec3 col=si;
       if(cell.x>=0.&&cell.x<29.&&cell.y>=0.&&cell.y<29.){
         float b=floor(texture(tD, vec2((uK*29.+cell.x+.5)/(uCount*29.), (cell.y+.5)/29.)).r*255./28.+.5);
@@ -408,7 +408,7 @@ void main(){
       blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor,
       uniforms: {
         tD: { value: tex }, uK: { value: k }, uCount: { value: tex.image.width / N }, uA: { value: 1 }, uPal: { value: 0 }, uFail: { value: 0.5 }, uPass: { value: 0.15 },
-        uSweep: { value: 2 }, uTime: { value: 0 }, uFocus: { value: 0 }, uSpec: { value: 1 }, uDieScale: { value: 1 }, uGrid: { value: 0 }, uCam: { value: new T.Vector3() },
+        uSweep: { value: 2 }, uTime: { value: 0 }, uFocus: { value: 0 }, uSpec: { value: 1 }, uDieScale: { value: 1 }, uCenter: { value: 14.5 }, uGrid: { value: 0 }, uCam: { value: new T.Vector3() },
         uLines: { value: [0, 1, 2, 3].map(() => new T.Vector4(-99, -99, -99, -99)) }, uLineK: { value: 0 },
       },
     });

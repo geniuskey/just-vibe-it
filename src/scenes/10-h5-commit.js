@@ -13,7 +13,7 @@
 
   Deck.scene({
     id: "h5-commit",
-    title: "습관 5 · 커밋",
+    title: "5단계 · 커밋",
     bg: "#04050b",
     ink: "#ffffff",
     mood: 0.55,

@@ -489,10 +489,59 @@ void main(){
     };
   };
 
+  // ── 흐름도: 9단계를 네 묶음(시작하기 · 만들기 · 믿기 · 키우기)으로 가로로 잇는다 ─────────
+  // draw(s, { a, p: 그려진 정도 0..1, hi: 강조할 단계 k, y, dot: 흐르는 빛 })
+  V.flow = (ctx, { y = 560, size = 22 } = {}) => {
+    const H = Deck.data.HABITS, P = Deck.data.PHASES;
+    const GAP = 168, PG = 110;
+    const xs = []; let x = 0;
+    P.forEach((ph, pi) => { ph.ks.forEach((k, j) => { xs[k] = x; x += GAP; }); x += PG - GAP + GAP; });
+    const span = xs[9], X0 = 960 - span / 2;
+    const X = (k) => X0 + xs[k];
+    const line = ctx.shape("line", { stroke: "#9aa0c4", strokeAlpha: 0.5, line: 2.5 });
+    const lit = ctx.shape("line", { stroke: V.C.ai, strokeAlpha: 0.95, line: 3.5, glow: 0.8, glowColor: V.C.ai });
+    const dot = ctx.shape("circle", { fill: "#ffffff", fillAlpha: 1, glow: 1.2, glowColor: V.C.ai });
+    const node = H.map(() => ctx.shape("circle", { fill: "#0f1324", fillAlpha: 1, stroke: V.C.ai, strokeAlpha: 0.9, line: 2.5 }));
+    const halo = H.map(() => ctx.shape("circle", { fill: null, stroke: V.C.amber, strokeAlpha: 0.9, line: 3 }));
+    const num = H.map((h) => ctx.text(String(h.k), { size: size + 8, weight: 700, family: "mono", color: "#ffffff", align: "center", valign: "middle" }));
+    const lab = H.map((h) => ctx.text(h.step, { size, weight: 600, leading: 1.3, color: "#e9ecfb", align: "center", valign: "top", maxWidth: GAP - 18 }));
+    const tag = H.map((h) => ctx.text(h.tag, { size: size - 5, weight: 500, color: "#8f96c2", align: "center", valign: "top" }));
+    const phT = P.map((p) => ctx.text(p.name, { size: size + 10, weight: 700, color: "#ffffff", align: "center", valign: "middle" }));
+    const phS = P.map((p) => ctx.text(p.sub, { size: size - 4, weight: 500, color: "#aeb4d8", align: "center", valign: "middle" }));
+    const phB = P.map(() => ctx.shape("line", { stroke: V.C.me, strokeAlpha: 0.7, line: 2 }));
+    return {
+      X,
+      draw(s, { a = 1, p = 1, hi = 0, y: yy = y, dot: dk = 1, phases = 1 } = {}) {
+        if (a <= 0.01) return;
+        const x0 = X(1), x1 = X(9), R = 34;
+        line.path([[x0, yy], [x1, yy]]).alpha(a);
+        lit.path([[x0, yy], [x1, yy]], clamp(p)).alpha(a);
+        H.forEach((h, i) => {
+          const k = h.k, xk = X(k), q = clamp((p * 9.4 - i) * 1.5);
+          node[i].style({ stroke: hi === k ? V.C.amber : V.C.ai });
+          node[i].circle(xk, yy, R * ease.outBack(q)).alpha(a * (q > 0 ? 1 : 0));
+          num[i].at(xk, yy + 1).show(a * q, { style: "fade" });
+          lab[i].at(xk, yy + R + 18).show(a * q, { style: "fade" });
+          tag[i].at(xk, yy + R + 18 + (lab[i].lines?.length > 1 ? size * 2.7 : size * 1.4)).show(a * q, { style: "fade" });
+          const pul = (s.time * 0.9) % 1;
+          halo[i].circle(xk, yy, R + 6 + pul * 26).alpha(hi === k ? a * (1 - pul) : 0);
+        });
+        P.forEach((ph, pi) => {
+          const q = clamp(p * 9.4 - (ph.ks[0] - 1)) * phases;
+          const xa = X(ph.ks[0]) - 60, xb = X(ph.ks[ph.ks.length - 1]) + 60, cx = (xa + xb) / 2;
+          phB[pi].path([[xa, yy - 78], [xa, yy - 92], [xb, yy - 92], [xb, yy - 78]], q).alpha(a * q);
+          phT[pi].at(cx, yy - 148).show(a * q, { style: "fade" });
+          phS[pi].at(cx, yy - 112).show(a * q, { style: "fade" });
+        });
+        if (dk > 0) { const t = (s.time * 0.12) % 1; dot.circle(lerp(x0, x1, t * clamp(p)), yy, 7).alpha(a * dk * (p > 0.05 ? 1 : 0)); }
+      },
+    };
+  };
+
   // ── 습관 제목 (왼쪽 위) ────────────────────────────────────────────────
   V.habitHead = (ctx, k, { x = 120, y = 132, size = 64 } = {}) => {
     const h = Deck.data.HABITS[k - 1];
-    const kick = ctx.text(`습관 ${k} / 9`, { size: 22, weight: 600, family: "mono", color: V.C.ai, align: "left", valign: "middle", tracking: 0.06 });
+    const kick = ctx.text(`흐름 ${k} / 9 · ${h.phase}`, { size: 22, weight: 600, family: "mono", color: V.C.ai, align: "left", valign: "middle", tracking: 0.06 });
     const title = ctx.text(h.title, { size, weight: 600, tracking: -0.035, color: "#ffffff", align: "left", valign: "middle" });
     const line = ctx.text(h.line, { size: 28, weight: 400, color: "#c3c8e6", align: "left", valign: "middle" });
     return {

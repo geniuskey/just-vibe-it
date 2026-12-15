@@ -9,7 +9,7 @@
 
   Deck.scene({
     id: "h8-skill",
-    title: "습관 8 · 규칙에서 스킬로",
+    title: "8단계 · 규칙에서 스킬로",
     bg: "#04050b",
     ink: "#ffffff",
     mood: 0.55,

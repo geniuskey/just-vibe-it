@@ -14,7 +14,7 @@
 
   Deck.scene({
     id: "h2-three",
-    title: "습관 2 · 세 칸",
+    title: "2단계 · 세 칸",
     bg: "#04050b",
     ink: "#ffffff",
     mood: 0.52,
@@ -22,7 +22,7 @@
     beats: [
       { dur: 4.0, note: "궁금해서 실험을 했습니다. 빈 폴더 세 곳에서 새 세션을 열고, 「웨이퍼 맵 그려줘」 한 줄만 넣었습니다.\n세 번 다 그럴듯한 웨이퍼 맵이 나옵니다. 1분도 안 걸립니다." },
       { dur: 4.4, note: "그런데 자세히 보면… 300mm, 다이 10×10, 엣지 제외 3mm, 웨이퍼 07번, 다이 616개. 세 번이 다 똑같습니다.\n앞에서 말한 '가장 흔한 답'이 이겁니다. 빈칸을 남기면 AI는 평균으로 채웁니다." },
-      { dur: 6.0, note: "그래서 습관 2번. 시키기 전에 세 칸을 채웁니다. 목표, 맥락, 제약.\n실제로 보낸 두 번째 메시지입니다. 목표: 랏 25장을 한눈에. 맥락: 나는 테스트 엔지니어, 아침 회의 큰 화면, 보는 사람은 개발자가 아님. 제약: HTML 하나, 더블클릭, PASS 초록, 수율 크게." },
+      { dur: 6.0, note: "그래서 2단계. 시키기 전에 세 칸을 채웁니다. 목표, 맥락, 제약.\n실제로 보낸 두 번째 메시지입니다. 목표: 랏 25장을 한눈에. 맥락: 나는 테스트 엔지니어, 아침 회의 큰 화면, 보는 사람은 개발자가 아님. 제약: HTML 하나, 더블클릭, PASS 초록, 수율 크게." },
       { dur: 3.0, note: "세 칸이 채워지면 '평균'이 아니라 '내 것'이 나옵니다. 특히 맥락 칸. AI가 가장 모르는 게 이겁니다." },
     ],
     create(ctx) {
@@ -47,7 +47,7 @@
       const bl = BOX.map(([k, , c]) => ctx.text(k, { size: 44, weight: 700, color: c, align: "left", valign: "middle" }));
       const bt = BOX.map(([, t]) => ctx.text(t, { size: 27, weight: 500, leading: 1.5, color: "#f1f2fa", align: "left", valign: "top", maxWidth: 470 }));
       const tail = ctx.text("+ \"바로 만들지 말고 먼저 3줄 계획을 보여 줘. 불분명한 게 있으면 질문부터 해줘.\"", { size: 27, weight: 500, color: "#d8cffc", align: "center", valign: "middle" });
-      const tailS = ctx.text("(이 한 줄은 습관 3번)", { size: 22, weight: 400, color: "#8f96c2", align: "center", valign: "middle" });
+      const tailS = ctx.text("(이 한 줄은 3단계)", { size: 22, weight: 400, color: "#8f96c2", align: "center", valign: "middle" });
       const beams = BOX.map(() => ctx.shape("line", { stroke: "#ffffff", strokeAlpha: 0.6, line: 2, glow: 0.6, glowColor: "#ffffff" }));
       const fin = ctx.text("빈칸이 없으면, 평균 대신 \"내 것\"이 나온다", { size: 56, weight: 600, tracking: -0.03, color: "#ffffff", align: "center", valign: "middle", shadow: { blur: 24, alpha: 0.6 } });
       return {

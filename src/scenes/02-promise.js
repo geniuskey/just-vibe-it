@@ -13,8 +13,8 @@
     transition: "zoom",
     beats: [
       { dur: 3.4, note: "한 시간 뒤에 이 화면을 보시게 됩니다. 랏 하나, 웨이퍼 25장, 불량 패턴까지 자동으로 짚어 주는 웨이퍼 맵 뷰어입니다.\n반도체가 아니어도 괜찮습니다. '매일 보는 표를 그림으로 바꾸는 도구'라고 생각하시면 됩니다." },
-      { dur: 4.0, note: "약속 세 가지.\n하나, 저는 말만 했습니다. 코드는 한 줄도 직접 쓰지 않았습니다.\n둘, 앞으로 나오는 대화·도구 호출·화면은 전부 실제 기록입니다. 그날 밤 Claude Code에 그대로 시킨 결과입니다.\n셋, 그 과정에서 꼭 필요했던 습관을 하나씩 꺼내 드리겠습니다." },
-      { dur: 3.0, note: "아래 아홉 칸이 오늘의 진도표입니다. 다 채우면 끝납니다." },
+      { dur: 4.0, note: "약속 세 가지.\n하나, 저는 말만 했습니다. 코드는 한 줄도 직접 쓰지 않았습니다.\n둘, 앞으로 나오는 대화·도구 호출·화면은 전부 실제 기록입니다. 그날 밤 Claude Code에 그대로 시킨 결과입니다.\n셋, 그 과정을 바이브 코딩의 흐름 9단계로 나눠서 보여 드리겠습니다. 따라 하실 건 없습니다." },
+      { dur: 3.0, note: "아래 아홉 칸이 오늘 볼 흐름입니다. 예제가 한 단계씩 지나갈 때마다 하나씩 켜집니다." },
     ],
     create(ctx) {
       const { T, g } = ctx;
@@ -33,17 +33,17 @@
       const grp = new T.Group(); grp.add(card, mirror); sc.add(grp);
 
       const kick = ctx.text("한 시간 뒤", { size: 24, weight: 600, color: V.C.ai, align: "left", valign: "middle", tracking: 0.04 });
-      const head = ctx.text("이걸 같이 만듭니다", { size: 60, weight: 600, tracking: -0.035, color: "#ffffff", align: "left", valign: "middle" });
+      const head = ctx.text("예제: 이 화면이 만들어지기까지", { size: 60, weight: 600, tracking: -0.035, color: "#ffffff", align: "left", valign: "middle" });
       const RULES = [
         ["말만 했습니다", "코드는 한 줄도 직접 쓰지 않았습니다"],
         ["전부 실제 기록", "대화 · 도구 호출 · 화면 모두 그날 밤 그대로"],
-        ["습관이 하나씩", "필요한 순간에 꺼냅니다. 모두 9개"],
+        ["흐름이 하나씩", "시작부터 공유까지, 9단계를 차례로"],
       ];
       const rn = RULES.map((_, i) => ctx.text(String(i + 1), { size: 30, weight: 700, family: "mono", color: V.C.me, align: "center", valign: "middle" }));
       const rt = RULES.map(([a]) => ctx.text(a, { size: 38, weight: 600, color: "#ffffff", align: "left", valign: "middle" }));
       const rs = RULES.map(([, b]) => ctx.text(b, { size: 25, weight: 400, color: "#b9bfe0", align: "left", valign: "middle" }));
       const ring = RULES.map(() => ctx.shape("circle", { stroke: V.C.me, strokeAlpha: 0.8, line: 2, fill: "#b69cff", fillAlpha: 0.08 }));
-      const nine = ctx.text("아홉 칸을 다 채우면 끝납니다", { size: 26, weight: 500, color: "#cfd3ee", align: "center", valign: "middle" });
+      const nine = ctx.text("이 예제로 흐름 9단계를 차례로 봅니다", { size: 26, weight: 500, color: "#cfd3ee", align: "center", valign: "middle" });
       let pose = { x: 0, y: 0, ry: 0, s: 1 };
       return {
         async init() {

@@ -43,7 +43,7 @@
       const st9 = ctx.text(`${t9.sec}초 · 도구 ${t9.tools.length}번 · 파이썬으로 따로 세고, 캡처하고, 화면 글자까지 뽑아 비교`, { size: 22, weight: 500, family: "mono", color: "#9aa0c4", align: "left", valign: "middle" });
       // 반전: 버그
       const bug = V.card(ctx, "bug", { w: 1060, glow: "rgba(255,93,108,.55)" });
-      const bugR = ctx.shape("rect", { stroke: V.C.red, strokeAlpha: 1, line: 4, radius: 6, glow: 1.0, glowColor: V.C.red });
+      const bugR = ctx.shape("rect", { fill: null, stroke: V.C.red, strokeAlpha: 1, line: 5, radius: 6 });
       const twist = ctx.text("그런데", { size: 30, weight: 700, color: V.C.red, align: "left", valign: "middle" });
       const bq = ctx.text("“확인하다가 화면 배치 버그를 하나 찾았습니다.\n웨이퍼가 1장이면 맵이 칸 밖으로 넘쳐 나옵니다.”", { size: 34, weight: 600, leading: 1.45, color: "#ffffff", align: "left", valign: "top", maxWidth: 640 });
       const bs = ctx.text("25장짜리 랏으로만 봤으면 못 찾았을 버그", { size: 24, weight: 500, color: "#c3c8e6", align: "left", valign: "middle" });
